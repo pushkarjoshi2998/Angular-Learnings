@@ -69,3 +69,5 @@ TypeScript = Modify
 count++;
 count = count + 1;   /////invalid
 
+
+href is not used but angular uses routerLink for routing links
