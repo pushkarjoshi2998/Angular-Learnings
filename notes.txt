@@ -1,0 +1,71 @@
+Angular = TypeScript + HTML + CSS
+WITHOUT PAGE RELOAD
+
+File Purpose
+.html = Structure/UI
+.css = Styling
+.ts = Logic/Behavior
+
+Bootstrap = Ready-made CSS classes.
+
+
+ng generate component mycomponents/technology-list
+
+
+@Component({
+selector: 'app-technology-list',
+imports: [],
+templateUrl: './technology-list.component.html',
+styleUrl: './technology-list.component.css'
+})
+
+selector
+Custom HTML tag for component.
+
+templateUrl
+HTML linked to component.
+
+styleUrl
+CSS linked to component.
+
+imports
+Components/modules required by this component.
+
+
+
+export class TechnologyListComponent
+
+Imported as:
+import { TechnologyListComponent } from './mycomponents/technology-list/technology-list.component';
+
+
+@for (tech of technologies; track tech) {
+}
+
+
+(((((((((((IMMMMMPPPPPPPPP)))))))))))
+AppComponent.html
+      |
+      | sees
+      v
+<app-technology-list>
+      |
+      | asks Angular:
+      | "Who owns this tag?"
+      v
+TechnologyListComponent
+      |
+      | imported?
+      |
+     YES
+      |
+      v
+Render Component
+
+
+Angular templates are for displaying data, not changing variables.
+Template = Read
+TypeScript = Modify
+count++;
+count = count + 1;   /////invalid
+

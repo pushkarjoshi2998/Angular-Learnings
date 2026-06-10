@@ -1,0 +1,26 @@
+<div class="container mt-4">
+
+  <h2 class="mb-3">Technology List</h2>
+
+  <div class="alert alert-info">
+    Total Technologies: {{ technologies.length }}
+  </div>
+
+  <app-techadd (newtechdetails)="onTechItemAdded($event)">
+  </app-techadd>
+
+  @if (selectedTechItem) {
+  <div class="alert alert-success my-3">
+    You selected: {{ selectedTechItem.name }}
+  </div>
+  }
+  <div *ngIf="this.technologies.length===0; else elseBlock">No Technologies to display</div>
+  <ng-template #elseBlock>
+    @for (tech of technologies; track tech) {
+    <app-each-tech-item [techitem]="tech" (techitemdetails)="onTechItemDetails($event)"
+      (techitemdelete)="onTechItemDelete($event)">
+    </app-each-tech-item>
+    }
+  </ng-template>
+
+</div>

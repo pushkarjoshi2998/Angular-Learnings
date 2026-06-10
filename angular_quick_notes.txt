@@ -1,0 +1,274 @@
+ANGULAR QUICK NOTES
+===================
+
+1. INTERPOLATION {{ }}
+---------------------
+Purpose:
+Show TypeScript data in HTML
+
+Syntax:
+{{ variable }}
+
+Example:
+{{ title }}
+{{ techitem.name }}
+
+Flow:
+TS Variable -> HTML Display
+
+
+2. PROPERTY BINDING [ ]
+-----------------------
+Purpose:
+Pass data from Parent -> Child
+
+Syntax:
+[childProperty]="parentVariable"
+
+Example:
+<app-each-tech-item [techitem]="tech"></app-each-tech-item>
+
+Flow:
+Parent -> Child
+
+
+3. EVENT BINDING ( )
+--------------------
+Purpose:
+Listen for events
+
+Syntax:
+(event)="method()"
+
+Examples:
+(click)="save()"
+(click)="onClick(techitem)"
+
+Flow:
+User Action -> Method Executes
+
+
+4. @Input()
+-----------
+Purpose:
+Receive data from parent component
+
+Syntax:
+@Input() techitem!: Technology;
+
+Flow:
+Parent -> Child
+
+
+5. @Output()
+------------
+Purpose:
+Send data from child to parent
+
+Syntax:
+@Output() techitemdetails =
+  new EventEmitter<Technology>();
+
+Flow:
+Child -> Parent
+
+
+6. emit()
+---------
+Purpose:
+Send data through an EventEmitter
+
+Syntax:
+this.techitemdetails.emit(data);
+
+Example:
+this.techitemdetails.emit(techitem);
+
+Flow:
+Child -> Parent
+
+
+7. $event
+---------
+Purpose:
+Receive emitted data
+
+Syntax:
+(eventName)="method($event)"
+
+Example:
+(techitemdetails)="onTechItemDetails($event)"
+
+Meaning:
+$event contains whatever was sent using emit()
+
+Flow:
+emit(data)
+    ↓
+$event
+
+
+8. TWO-WAY BINDING [(ngModel)]
+------------------------------
+Purpose:
+Keep HTML and TS synchronized
+
+Syntax:
+[(ngModel)]="variable"
+
+Example:
+<input [(ngModel)]="title">
+
+Flow:
+User types
+    ↓
+Variable updates
+
+Variable changes
+    ↓
+Input updates
+
+
+9. @if
+------
+Purpose:
+Conditional rendering
+
+Syntax:
+@if(condition){
+   HTML
+}
+Example:
+@if(showDetails){
+   <p>Description</p>
+}
+
+
+10. @else if
+------------
+Purpose:
+Multiple conditions
+
+Syntax:
+@if(condition1){
+}
+@else if(condition2){
+}
+@else{
+}
+
+
+11. @for
+--------
+Purpose:
+Loop through arrays
+
+Syntax:
+@for(item of items; track item){
+}
+
+Example:
+@for(tech of technologies; track tech){
+}
+
+
+12. COMPONENT SELECTOR
+----------------------
+Purpose:
+Use one component inside another
+
+Syntax:
+<app-techadd></app-techadd>
+
+Example:
+<app-each-tech-item></app-each-tech-item>
+
+
+13. CUSTOM EVENT COMMUNICATION
+------------------------------
+
+Child:
+
+@Output() newtechdetails =
+  new EventEmitter<Technology>();
+
+this.newtechdetails.emit(newTech);
+
+Parent:
+<app-techadd
+  (newtechdetails)="onTechItemAdded($event)">
+</app-techadd>
+
+Flow:
+Child
+ emit(data)
+    ↓
+Parent receives $event
+    ↓
+Parent method runs
+
+
+14. COMMON FLOWS
+----------------
+
+Parent -> Child
+
+Parent Variable
+      ↓
+[InputProperty]="value"
+      ↓
+Child @Input()
+
+
+Child -> Parent
+
+Child emit(data)
+      ↓
+$event
+      ↓
+Parent Method
+
+
+15. MOST IMPORTANT THINGS
+-------------------------
+
+{{ }}
+Show data
+
+[ ]
+Parent -> Child
+
+( )
+Listen for event
+
+[(ngModel)]
+Two-way binding
+
+@Input()
+Receive data
+
+@Output()
+Send data
+
+$event
+Event data
+
+@if
+Condition
+
+@for
+Loop
+
+
+MEMORY TRICK
+------------
+
+{{ }}     = Display Data
+[ ]        = Send Data
+( )        = Listen Event
+[( )]      = Two-Way Binding
+@Input()   = Parent -> Child
+@Output()  = Child -> Parent
+$event     = Data From Event
+@if        = Condition
+@for       = Loop
